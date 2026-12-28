@@ -1,3 +1,4 @@
+import path from 'node:path';
 /**
  * Shared, dependency-free test infrastructure for the Novel Mode plugin suite.
  *
@@ -16,6 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import os from 'node:os';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Absolute path to the plugin package root. */
@@ -240,7 +242,7 @@ export async function loadEngine() { return import(pathToFileURL(join(ROOT, 'lib
 
 /** Load js-yaml via createRequire from the Desktop profile package.json. */
 export function loadYaml() {
-  const require = createRequire('C:/Users/altria/.dsh/profiles/desktop/package.json');
+  const require = createRequire(path.join(os.homedir(), '.dsh', 'profiles', 'desktop', 'package.json'));
   return require('js-yaml');
 }
 

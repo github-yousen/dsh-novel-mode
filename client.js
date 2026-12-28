@@ -216,8 +216,10 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
-        const locale = (ctx.locale && typeof ctx.locale.getLocale === 'function')
-          ? ctx.locale.getLocale() : 'zh';
+        const snap = (ctx.locale && typeof ctx.locale.getLocale === 'function')
+          ? ctx.locale.getLocale() : { active: 'zh' };
+        const active = typeof snap === 'string' ? snap : (snap.active || 'zh');
+        const locale = String(active).toLowerCase().startsWith('zh') ? 'zh' : 'en';
         const t = (key) => (DICT[locale] || DICT.zh)[key] || DICT.zh[key] || key;
 
         ctx.slots.inject('main', function* () {

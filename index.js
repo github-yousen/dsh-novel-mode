@@ -505,7 +505,7 @@ export function apply(ctx) {
   ctx.inject(['webServer'], (scoped) => {
     const web = scoped.webServer;
     if (!web || typeof web.register !== 'function') return;
-    web.register({
+    return web.register({
       kind: 'exact',
       path: '/novel/api',
       handler: async (request, response) => {

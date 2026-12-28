@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 — DSH 0.4 compatibility (2026-12-28)
+
+- Widen `engines.dsh` to include `>=0.4.0-rc.1 <0.5.0-0` so the bundle is no longer
+  skipped with `incompatible-version` on DSH 0.4.
+- Keep the `/novel/api` route disposer owned by `ctx.inject` (Cordis disposes the
+  returned disposer on plugin unload/HMR).
+- Read `ctx.locale.getLocale()` snapshot's `.active` string instead of treating the
+  snapshot object as a locale key (fixes English copy and locale switching).
+- Make test paths portable (remove machine-specific absolute paths).
 ## 0.3.0 — panel-only form: 小说工作台 (2026-11-12)
 
 **Form change (user-directed reversal):** the `小说模式` agent preset / mode

@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 /**
  * lead-integration.mjs — end-to-end through the real Host adapter in
  * PANEL-ONLY form. No agent preset: materialization happens on demand from
@@ -8,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const ROOT = 'D:/yousen/novel-mode-plugin';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const idx = await import(pathToFileURL(join(ROOT, 'index.js')).href);
 const { writeFileSync } = await import('node:fs');
 

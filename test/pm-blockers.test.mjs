@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 /**
  * PM-REVIEW-R1 blocker regression suite (B1..B5).
  * Each check maps to a specific REJECT finding; all must PASS for APPROVE.
@@ -8,7 +10,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
-const ROOT = 'D:/yousen/novel-mode-plugin';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const e = await import(pathToFileURL(join(ROOT, 'lib', 'orchestrator.js')).href);
 const idx = await import(pathToFileURL(join(ROOT, 'index.js')).href);
 

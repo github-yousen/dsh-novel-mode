@@ -49,15 +49,15 @@
       },
       "versions": [
         {
-          "version": "0.3.0",
-          "publishTimestamp": 1794415654,
+          "version": "0.3.1",
+          "publishTimestamp": 1798442021,
           "source": {
             "type": "git",
             "url": "https://github.com/github-yousen/dsh-novel-mode",
             "commit": "772bfd179279b8e83ecefe90ccca37a26ed8eaab"
           },
           "engines": {
-            "dsh": ">=0.2.0-rc.1 <0.2.0 || >=0.2.1-rc.1 <0.3.0-0"
+            "dsh": ">=0.2.0-rc.1 <0.2.0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.4.0-rc.1 <0.5.0-0"
           }
         }
       ]

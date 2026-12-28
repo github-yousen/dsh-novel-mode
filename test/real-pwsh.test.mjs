@@ -1,3 +1,5 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 /**
  * real-pwsh.test.mjs — the ONE test the QA review (REVIEW-qa.md F1/F2) found
  * missing: execute the ACTUAL bundled PowerShell validators with the argv the
@@ -12,7 +14,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
-const ROOT = 'D:/yousen/novel-mode-plugin';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPTS = join(ROOT, 'assets', '.dsh', 'scripts');
 const e = await import(pathToFileURL(join(ROOT, 'lib', 'orchestrator.js')).href);
 
