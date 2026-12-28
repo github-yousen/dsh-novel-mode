@@ -54,7 +54,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/github-yousen/dsh-novel-mode",
-            "commit": "772bfd179279b8e83ecefe90ccca37a26ed8eaab"
+            "commit": "0b6671729ff5bfce072403a0b077de9a96306bda"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.1 <0.2.0 || >=0.2.1-rc.1 <0.3.0-0 || >=0.4.0-rc.1 <0.5.0-0"
